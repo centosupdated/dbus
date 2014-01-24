@@ -13,7 +13,7 @@ Summary: D-BUS message bus
 Name: dbus
 Epoch: 1
 Version: 1.6.12
-Release: 5%{?dist}
+Release: 8%{?dist}
 URL: http://www.freedesktop.org/software/dbus/
 #VCS: git:git://git.freedesktop.org/git/dbus/dbus
 Source0: http://dbus.freedesktop.org/releases/dbus/%{name}-%{version}.tar.gz
@@ -52,6 +52,9 @@ BuildRequires: /usr/bin/Xvfb
 Patch0: bindir.patch
 Patch1: 0001-name-test-Don-t-run-test-autolaunch-if-we-don-t-have.patch
 Patch2: 0001-test-marshal-Ensure-we-use-suitably-aligned-buffers.patch
+Patch3: 0001-_dbus_babysitter_unref-avoid-infinite-loop-if-waitpi.patch
+Patch4: avoid-undefined-7c00ed22d9b5c33f5b33221e906946b11a9bde3b.patch
+Patch5: 0001-tests-Disable-name-test.patch
 
 %description
 D-BUS is a system for sending messages between applications. It is
@@ -103,6 +106,9 @@ in this separate package so server systems need not install X.
 %patch0 -p1 -b .bindir
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 %build
 if test -f autogen.sh; then env NOCONFIGURE=1 ./autogen.sh; else autoreconf -v -f -i; fi
@@ -151,7 +157,7 @@ if test -f autogen.sh; then env NOCONFIGURE=1 ./autogen.sh; else autoreconf -v -
 make clean
 # TODO: better script for this...
 export DISPLAY=42
-{ Xvfb :${DISPLAY} -nolisten tcp -auth /dev/null >/dev/null 2>&1 &
+{ Xvfb :${DISPLAY} -nolisten tcp -auth /dev/null &
   trap "kill -15 $! || true" 0 HUP INT QUIT TRAP TERM; };
 if ! env DBUS_TEST_SLOW=1 make check; then
     echo "TESTS FAIL, finding all Automake logs..." 1>&2;
@@ -248,6 +254,16 @@ fi
 %{_includedir}/*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:1.6.12-8
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:1.6.12-7
+- Mass rebuild 2013-12-27
+
+* Thu Sep 05 2013 Colin Walters <walters@verbum.org> - 1:1.6.12-6
+- Backport patch to avoid periodic busy looping
+  Resolves: #1029013
+
 * Thu Sep 05 2013 Colin Walters <walters@verbum.org> - 1:1.6.12-5
 - Add patch from Matěj Cepl to log more clearly when tests
   pass or fail
