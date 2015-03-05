@@ -13,7 +13,7 @@ Summary: D-BUS message bus
 Name: dbus
 Epoch: 1
 Version: 1.6.12
-Release: 8%{?dist}
+Release: 11%{?dist}
 URL: http://www.freedesktop.org/software/dbus/
 #VCS: git:git://git.freedesktop.org/git/dbus/dbus
 Source0: http://dbus.freedesktop.org/releases/dbus/%{name}-%{version}.tar.gz
@@ -55,6 +55,7 @@ Patch2: 0001-test-marshal-Ensure-we-use-suitably-aligned-buffers.patch
 Patch3: 0001-_dbus_babysitter_unref-avoid-infinite-loop-if-waitpi.patch
 Patch4: avoid-undefined-7c00ed22d9b5c33f5b33221e906946b11a9bde3b.patch
 Patch5: 0001-tests-Disable-name-test.patch
+Patch6: dbus-1.6.12-mls-listnames.patch
 
 %description
 D-BUS is a system for sending messages between applications. It is
@@ -109,6 +110,7 @@ in this separate package so server systems need not install X.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 
 %build
 if test -f autogen.sh; then env NOCONFIGURE=1 ./autogen.sh; else autoreconf -v -f -i; fi
@@ -254,6 +256,15 @@ fi
 %{_includedir}/*
 
 %changelog
+* Fri Nov 27 2014 David King <dking@redhat.com> - 1:1.6.12-11
+- Fix scope after if statement for MLS check (#1118399)
+
+* Thu Nov 27 2014 David King <dking@redhat.com> - 1:1.6.12-10
+- Check current policy type before performing MLS check (#1118399)
+
+* Tue Nov 25 2014 David King <dking@redhat.com> - 1:1.6.12-9
+- Add MLS checking for listing service names (#1118399)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:1.6.12-8
 - Mass rebuild 2014-01-24
 
