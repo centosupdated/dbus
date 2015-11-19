@@ -13,7 +13,7 @@ Summary: D-BUS message bus
 Name: dbus
 Epoch: 1
 Version: 1.6.12
-Release: 11%{?dist}
+Release: 13%{?dist}
 URL: http://www.freedesktop.org/software/dbus/
 #VCS: git:git://git.freedesktop.org/git/dbus/dbus
 Source0: http://dbus.freedesktop.org/releases/dbus/%{name}-%{version}.tar.gz
@@ -56,6 +56,11 @@ Patch3: 0001-_dbus_babysitter_unref-avoid-infinite-loop-if-waitpi.patch
 Patch4: avoid-undefined-7c00ed22d9b5c33f5b33221e906946b11a9bde3b.patch
 Patch5: 0001-tests-Disable-name-test.patch
 Patch6: dbus-1.6.12-mls-listnames.patch
+Patch7: dbus-1.6.12-auth-process-ok-message-dispatch-test-fix.patch
+Patch8: dbus-1.6.12-reduce-session-conf-fd-limits.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=949022
+Patch9: dbus-1.6.12-refresh-man-pages-and-dbus-launch-help.patch
 
 %description
 D-BUS is a system for sending messages between applications. It is
@@ -111,6 +116,9 @@ in this separate package so server systems need not install X.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
 
 %build
 if test -f autogen.sh; then env NOCONFIGURE=1 ./autogen.sh; else autoreconf -v -f -i; fi
@@ -256,7 +264,19 @@ fi
 %{_includedir}/*
 
 %changelog
-* Fri Nov 27 2014 David King <dking@redhat.com> - 1:1.6.12-11
+* Fri May 29 2015 David King <dking@redhat.com> - 1:1.6.12-13
+- Fix bogus dates in changelog (#1054193)
+
+* Fri May 29 2015 David King <dking@redhat.com> - 1:1.6.12-13
+- Refresh man pages and add dbus-launch options (#949022)
+
+* Fri May 29 2015 David King <dking@redhat.com> - 1:1.6.12-13
+- Reduce fd limits in default session.conf (#1133732)
+
+* Wed Jan 21 2015 David King <dking@redhat.com> - 1:1.6.12-12
+- Fix message dispatch test failure (#1183755)
+
+* Fri Nov 28 2014 David King <dking@redhat.com> - 1:1.6.12-11
 - Fix scope after if statement for MLS check (#1118399)
 
 * Thu Nov 27 2014 David King <dking@redhat.com> - 1:1.6.12-10
@@ -330,7 +350,7 @@ fi
 * Sun Apr 22 2012 Lennart Poettering <lpoetter@redhat.com> - 1:1.4.20-2
 - Make D-Bus work in containers
 
-* Tue Apr 13 2012 Colin Walters <walters@verbum.org>
+* Fri Apr 13 2012 Colin Walters <walters@verbum.org>
 - Update to 1.4.20; closes #806082
 - Ensure /var/lib/dbus exists; this seems to have been
   dropped from upstream build rules.
@@ -364,7 +384,7 @@ fi
 * Thu Jul 29 2010 Lennart Poettering <lpoetter@redhat.com> - 1:1.3.2-0.1.885483%{?dist}
 - Conversion from systemd-install to systemctl
 
-* Wed Jul 9 2010 Lennart Poettering <lpoetter@redhat.com> - 1:1.3.2-0.0.885483
+* Fri Jul 9 2010 Lennart Poettering <lpoetter@redhat.com> - 1:1.3.2-0.0.885483
 - git Snapshot with systemd activation
 
 * Wed Jun 23 2010 Lennart Poettering <lpoetter@redhat.com> - 1:1.3.1-1
@@ -663,7 +683,7 @@ only system will.
 - Update to 0.92
 - remove old patches
 
-* Thu Jul 22 2006 John (J5) Palmieri <johnp@redhat.com> - 0.90-8
+* Sat Jul 22 2006 John (J5) Palmieri <johnp@redhat.com> - 0.90-8
 - add patch to fix timeout removal assertion
 
 * Thu Jul 20 2006 John (J5) Palmieri <johnp@redhat.com> - 0.90-7
@@ -763,7 +783,7 @@ only system will.
 * Thu Dec 01 2005 John (J5) Palmieri <johnp@redhat.com> - 0.60-1
 - upgrade to 0.60
 
-* Mon Sep 08 2005 John (J5) Palmieri <johnp@redhat.com> - 0.50-1
+* Thu Sep 08 2005 John (J5) Palmieri <johnp@redhat.com> - 0.50-1
 - upgrade to 0.50
 
 * Mon Aug 29 2005 John (J5) Palmieri <johnp@redhat.com> - 0.36.2-1
@@ -796,7 +816,7 @@ and those that go into %%{python_sitelib}/dbus (they differ on 64bit)
 - remove dbus-0.32-deadlock-fix.patch
 - remove dbus-0.33-types.patch
 
-* Wed Jun 18 2005 John (J5) Palmieri <johnp@redhat.com> - 0.33-4
+* Sat Jun 18 2005 John (J5) Palmieri <johnp@redhat.com> - 0.33-4
 - Add new libaudit patch from Steve Grub and enable in configure
   (Bug #159218)
 
@@ -811,10 +831,10 @@ uint16's in the python bindings
 - update to upstream 0.33
 - renable selinux audit patch
 
-* Mon Apr 12 2005 John (J5) Palmieri <johnp@redhat.com> - 0.32-6
+* Tue Apr 12 2005 John (J5) Palmieri <johnp@redhat.com> - 0.32-6
 - Added patch to fix deadlocks when using recursive g_mains
 
-* Mon Apr 12 2005 John (J5) Palmieri <johnp@redhat.com> - 0.32-5
+* Tue Apr 12 2005 John (J5) Palmieri <johnp@redhat.com> - 0.32-5
 - replace selinux_init patch with selinux_chroot_workaround patch
   to work around bad selinux interactions when using chroots
   on the beehive build machines
@@ -924,7 +944,7 @@ uint16's in the python bindings
 * Thu Aug 05 2004 John (J5) Palmieri <johnp@redhat.com>
 - Added BuildRequires for libselinux-devel and Requires for libselinux
 
-* Tue Aug 02 2004 Colin Walters <walters@redhat.com>
+* Mon Aug 02 2004 Colin Walters <walters@redhat.com>
 - Add SE-DBus patch
 
 * Fri Jul 30 2004 John (J5) Palmieri <johnp@redhat.com>
