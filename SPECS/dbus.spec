@@ -13,7 +13,7 @@ Summary: D-BUS message bus
 Name: dbus
 Epoch: 1
 Version: 1.6.12
-Release: 13%{?dist}
+Release: 14%{?dist}
 URL: http://www.freedesktop.org/software/dbus/
 #VCS: git:git://git.freedesktop.org/git/dbus/dbus
 Source0: http://dbus.freedesktop.org/releases/dbus/%{name}-%{version}.tar.gz
@@ -61,6 +61,9 @@ Patch8: dbus-1.6.12-reduce-session-conf-fd-limits.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=949022
 Patch9: dbus-1.6.12-refresh-man-pages-and-dbus-launch-help.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1325870
+Patch10: dbus-1.6.12-avoid-corrupting-multiple-fds.patch
 
 %description
 D-BUS is a system for sending messages between applications. It is
@@ -119,6 +122,7 @@ in this separate package so server systems need not install X.
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
 
 %build
 if test -f autogen.sh; then env NOCONFIGURE=1 ./autogen.sh; else autoreconf -v -f -i; fi
@@ -264,6 +268,9 @@ fi
 %{_includedir}/*
 
 %changelog
+* Tue Apr 26 2016 David King <dking@redhat.com> - 1:1.6.12-14
+- Close multiple fds correctly (#1325870)
+
 * Fri May 29 2015 David King <dking@redhat.com> - 1:1.6.12-13
 - Fix bogus dates in changelog (#1054193)
 
