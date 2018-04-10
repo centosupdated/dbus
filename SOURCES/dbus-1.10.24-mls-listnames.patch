@@ -1,20 +1,7 @@
-From 8b74179ee31652bbaaf979777b9e829b426053ef Mon Sep 17 00:00:00 2001
-From: David King <dking@redhat.com>
-Date: Tue, 4 Nov 2014 10:10:36 +0000
-Subject: [PATCH] selinux: Check ListNames permissions with MLS
-
-https://bugzilla.redhat.com/show_bug.cgi?id=1118399
----
- bus/driver.c  |  52 +++++++++++++++++++++++++
- bus/selinux.c | 123 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- bus/selinux.h |   5 +++
- 3 files changed, 180 insertions(+)
-
-diff --git a/bus/driver.c b/bus/driver.c
-index 574e0f3..20cc940 100644
---- a/bus/driver.c
-+++ b/bus/driver.c
-@@ -379,6 +379,9 @@ bus_driver_handle_list_services (DBusConnection *connection,
+diff -urN dbus-1.10.24.old/bus/driver.c dbus-1.10.24/bus/driver.c
+--- dbus-1.10.24.old/bus/driver.c	2017-09-25 16:20:08.000000000 +0100
++++ dbus-1.10.24/bus/driver.c	2018-02-13 10:15:09.570439595 +0000
+@@ -555,6 +555,9 @@
    char **services;
    BusRegistry *registry;
    int i;
@@ -24,7 +11,7 @@ index 574e0f3..20cc940 100644
    DBusMessageIter iter;
    DBusMessageIter sub;
  
-@@ -425,9 +428,58 @@ bus_driver_handle_list_services (DBusConnection *connection,
+@@ -601,9 +604,58 @@
        }
    }
  
@@ -83,11 +70,10 @@ index 574e0f3..20cc940 100644
        if (!dbus_message_iter_append_basic (&sub, DBUS_TYPE_STRING,
                                             &services[i]))
          {
-diff --git a/bus/selinux.c b/bus/selinux.c
-index 36287e9..6442b79 100644
---- a/bus/selinux.c
-+++ b/bus/selinux.c
-@@ -63,6 +63,9 @@
+diff -urN dbus-1.10.24.old/bus/selinux.c dbus-1.10.24/bus/selinux.c
+--- dbus-1.10.24.old/bus/selinux.c	2017-07-28 07:24:16.000000000 +0100
++++ dbus-1.10.24/bus/selinux.c	2018-02-13 10:35:14.311477447 +0000
+@@ -61,6 +61,9 @@
  /* Store the value telling us if SELinux is enabled in the kernel. */
  static dbus_bool_t selinux_enabled = FALSE;
  
@@ -97,7 +83,7 @@ index 36287e9..6442b79 100644
  /* Store an avc_entry_ref to speed AVC decisions. */
  static struct avc_entry_ref aeref;
  
-@@ -289,6 +292,20 @@ bus_selinux_enabled (void)
+@@ -273,6 +276,20 @@
  }
  
  /**
@@ -118,7 +104,7 @@ index 36287e9..6442b79 100644
   * Do early initialization; determine whether SELinux is enabled.
   */
  dbus_bool_t
-@@ -308,6 +325,16 @@ bus_selinux_pre_init (void)
+@@ -292,6 +309,16 @@
      }
  
    selinux_enabled = r != 0;
@@ -135,7 +121,26 @@ index 36287e9..6442b79 100644
    return TRUE;
  #else
    return TRUE;
-@@ -724,6 +751,102 @@ bus_connection_read_selinux_context (DBusConnection     *connection,
+@@ -304,14 +331,18 @@
+  */
+ /* security dbus class constants */
+ #define SECCLASS_DBUS       1
++#define SECCLASS_CONTEXT    2
+ 
+ /* dbus's per access vector constants */
+ #define DBUS__ACQUIRE_SVC   1
+ #define DBUS__SEND_MSG      2
+ 
++#define CONTEXT__CONTAINS   1
++
+ #ifdef HAVE_SELINUX
+ static struct security_class_mapping dbus_map[] = {
+   { "dbus", { "acquire_svc", "send_msg", NULL } },
++  { "context", { "contains", NULL } },
+   { NULL }
+ };
+ #endif /* HAVE_SELINUX */
+@@ -734,6 +765,102 @@
  #endif /* HAVE_SELINUX */
  
  /**
@@ -238,11 +243,11 @@ index 36287e9..6442b79 100644
   * Read the SELinux ID from the connection.
   *
   * @param connection the connection to read from
-diff --git a/bus/selinux.h b/bus/selinux.h
-index 3bab36d..fcaac5f 100644
---- a/bus/selinux.h
-+++ b/bus/selinux.h
-@@ -32,6 +32,7 @@ dbus_bool_t bus_selinux_full_init(void);
+Binary files dbus-1.10.24.old/bus/.selinux.c.swp and dbus-1.10.24/bus/.selinux.c.swp differ
+diff -urN dbus-1.10.24.old/bus/selinux.h dbus-1.10.24/bus/selinux.h
+--- dbus-1.10.24.old/bus/selinux.h	2017-07-28 07:24:16.000000000 +0100
++++ dbus-1.10.24/bus/selinux.h	2018-02-13 10:15:09.573439444 +0000
+@@ -32,6 +32,7 @@
  void        bus_selinux_shutdown (void);
  
  dbus_bool_t bus_selinux_enabled  (void);
@@ -250,7 +255,7 @@ index 3bab36d..fcaac5f 100644
  
  void bus_selinux_id_ref    (BusSELinuxID *sid);
  void bus_selinux_id_unref  (BusSELinuxID *sid);
-@@ -54,6 +55,10 @@ dbus_bool_t bus_selinux_allows_acquire_service (DBusConnection *connection,
+@@ -54,6 +55,10 @@
  						const char     *service_name,
  						DBusError      *error);
  
@@ -261,6 +266,3 @@ index 3bab36d..fcaac5f 100644
  dbus_bool_t bus_selinux_allows_send            (DBusConnection *sender,
                                                  DBusConnection *proposed_recipient,
  						const char     *msgtype, /* Supplementary audit data */
--- 
-2.1.0
-
