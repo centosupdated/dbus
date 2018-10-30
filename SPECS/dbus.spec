@@ -18,7 +18,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.10.24
-Release: 7%{?dist}
+Release: 12%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -42,6 +42,8 @@ Patch3: dbus-1.6.12-avoid-selinux-context-translation.patch
 Patch4: dbus-1.10.24-dbus-send-man-page-typo.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1529044
 Patch5: 0001-bus-raise-fd-limits-before-dropping-privs.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1470310
+Patch6: dbus-1.10.24-dbus-launch-chdir.patch
 
 BuildRequires: libtool
 BuildRequires: expat-devel >= %{expat_version}
@@ -142,6 +144,7 @@ in this separate package so server systems need not install X.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 
 %build
 # Avoid rpath.
@@ -184,6 +187,7 @@ install -Dp -m755 %{SOURCE1} %{buildroot}%{_sysconfdir}/X11/xinit/xinitrc.d/00-s
 install --directory %{buildroot}%{_sysconfdir}/dbus-1/session.d
 install --directory %{buildroot}%{_sysconfdir}/dbus-1/system.d
 
+# This directory is a somewhat unofficial downstream addition
 install --directory %{buildroot}%{_datadir}/dbus-1/interfaces
 
 # Make sure that when somebody asks for D-Bus under the name of the
@@ -369,6 +373,12 @@ popd
 %{_includedir}/*
 
 %changelog
+* Tue Aug 21 2018 Ray Strode <rstrode@redhat.com> - 1:1.10.24-12
+- Use HOME as dbus-daemon --session working directory (#1470310)
+
+* Fri Jun 22 2018 David King <dking@redhat.com> - 1:1.10.24-11
+- Use HOME as dbus-launch working directory (#1470310)
+
 * Thu Feb 15 2018 David King <dking@redhat.com> - 1:1.10.24-7
 - Improve permissions on /run/dbus (#1510773)
 
