@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 7%{?dist}
+Release: 9%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -31,6 +31,8 @@ URL:     http://www.freedesktop.org/Software/dbus/
 Source0: https://dbus.freedesktop.org/releases/%{name}/%{name}-%{version}.tar.gz
 Source1: 00-start-message-bus.sh
 Patch0: 0001-tools-Use-Python3-for-GetAllMatchRules.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1725570
+Patch1: dbus-1.12.8-fix-CVE-2019-12749.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -147,7 +149,7 @@ in this separate package so server systems need not install X.
 
 
 %prep
-%setup -q
+%autosetup -p1
 
 
 %build
@@ -394,6 +396,12 @@ popd
 
 
 %changelog
+* Thu Aug 01 2019 David King <dking@redhat.com> - 1:1.12.8-9
+- Ensure that patches are applied (#1725570)
+
+* Tue Jul 09 2019 David King <dking@redhat.com> - 1:1.12.8-8
+- Fix CVE-2019-12749 (#1725570)
+
 * Wed Oct 24 2018 Martin Pitt <mpitt@redhat.com> - 1:1.12.8-7
 - Fix useradd dependency of dbus-daemon rhbz#1634496
 
