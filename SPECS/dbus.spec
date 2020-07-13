@@ -18,7 +18,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.10.24
-Release: 13%{?dist}
+Release: 14%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -44,6 +44,8 @@ Patch4: dbus-1.10.24-dbus-send-man-page-typo.patch
 Patch5: 0001-bus-raise-fd-limits-before-dropping-privs.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1470310
 Patch6: dbus-1.10.24-dbus-launch-chdir.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1851991
+Patch7: dbus-1.10.24-fix-CVE-2020-12049.patch
 
 BuildRequires: libtool
 BuildRequires: expat-devel >= %{expat_version}
@@ -145,6 +147,7 @@ in this separate package so server systems need not install X.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
 
 %build
 # Avoid rpath.
@@ -381,6 +384,9 @@ popd
 %{_includedir}/*
 
 %changelog
+* Tue Jun 30 2020 David King <dking@redhat.com> - 1:1.10.24-14
+- Fix CVE-2020-12049 (#1851991)
+
 * Tue Dec 11 2018 David King <dking@redhat.com> - 1:1.10.24-13
 - Add a symlink for dbus-daemon-launch-helper (#1568856)
 
