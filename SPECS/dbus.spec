@@ -404,8 +404,8 @@ popd
 
 
 %changelog
-* Thu Jan 14 2021 David King <dking@redhat.com> - 1:1.12.8-12
-- Install X11 SSH forwarding snippets (#1916124)
+* Mon Nov 23 2020 David King <dking@redhat.com> - 1:1.12.8-12
+- Install X11 SSH forwarding snippets (#1874282)
 
 * Tue Jun 30 2020 David King <dking@redhat.com> - 1:1.12.8-11
 - Fix CVE-2020-12049 (#1851997)
