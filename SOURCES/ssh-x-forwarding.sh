@@ -4,4 +4,4 @@
 [ "$SHLVL" -gt 1 ] && return
 
 GDK_BACKEND=x11; export GDK_BACKEND
-eval $(dbus-launch --sh-syntax --exit-with-session)
+eval $(dbus-launch --sh-syntax --exit-with-x11)

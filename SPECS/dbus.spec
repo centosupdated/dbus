@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 12%{?dist}
+Release: 14%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -37,6 +37,8 @@ Patch0: 0001-tools-Use-Python3-for-GetAllMatchRules.patch
 Patch1: dbus-1.12.8-fix-CVE-2019-12749.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1851997
 Patch2: dbus-1.12.8-fix-CVE-2020-12049.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1839753
+Patch3: dbus-1.12.8-fix-fd-limit-change.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -404,6 +406,12 @@ popd
 
 
 %changelog
+* Tue Apr 27 2021 David King <dking@redhat.com> - 1:1.12.8-14
+- Fix dbus-launch call in sh snippet (#1940348)
+
+* Tue Mar 23 2021 David King <dking@redhat.com> - 1:1.12.8-13
+- Fix raising hard fd limit (#1839753)
+
 * Mon Nov 23 2020 David King <dking@redhat.com> - 1:1.12.8-12
 - Install X11 SSH forwarding snippets (#1874282)
 
