@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 18%{?dist}
+Release: 18%{?dist}.1
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -411,6 +411,11 @@ popd
 %{_includedir}/*
 
 %changelog
+* Thu Jun 16 2022 Ray Strode <rstrode@redhat.com> - 1:1.12.8-18.1
+- Ensure SSH session monitoring script is cleaned up when the
+  session exits.
+  Resolves: #2097784
+
 * Mon Dec 06 2021 Ray Strode <rstrode@redhat.com> - 1.12.8-18
 - Ensure session bus started for SSH sessions gets used by those
   sessions.
