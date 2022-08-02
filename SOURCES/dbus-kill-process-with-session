@@ -6,7 +6,7 @@
 
 exec >& /dev/null
 
-trap "kill -TERM $1" EXIT
+trap 'kill -TERM $1 $(jobs -p)' EXIT
 
 export GVFS_DISABLE_FUSE=1
 coproc SESSION_MONITOR (gio monitor -f "/run/systemd/sessions/${XDG_SESSION_ID}")
