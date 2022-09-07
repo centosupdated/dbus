@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 22%{?dist}
+Release: 23%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -415,6 +415,11 @@ popd
 %{_includedir}/*
 
 %changelog
+* Tue Sep 06 2022 Ray Strode <rstrode@redhat.com> - 1:1.12.8-23
+- Address race for very short running sessions in SSH
+  session monitoring script.
+  Related: #2089362
+
 * Tue Aug 09 2022 Ray Strode <rstrode@redhat.com> - 1:1.12.8-22
 - Use hangup signal instead of termination signal to
   kill sesssion monitoring script to appeach tcsh.
