@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 22%{?dist}
+Release: 24%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -41,6 +41,12 @@ Patch1: dbus-1.12.8-fix-CVE-2019-12749.patch
 Patch2: dbus-1.12.8-fix-CVE-2020-12049.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1839753
 Patch3: dbus-1.12.8-fix-fd-limit-change.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133645
+Patch4: dbus-1.20.8-CVE-2022-42010.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133639
+Patch5: dbus-1.20.8-CVE-2022-42011.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133633
+Patch6: dbus-1.20.8-CVE-2022-42012.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -415,6 +421,16 @@ popd
 %{_includedir}/*
 
 %changelog
+* Wed Oct 19 2022 David King <dking@redhat.com> - 1:1.12.8-24
+- Fix CVE-2022-42010 (#2133645)
+- Fix CVE-2022-42011 (#2133639)
+- Fix CVE-2022-42011 (#2133633)
+
+* Tue Sep 06 2022 Ray Strode <rstrode@redhat.com> - 1:1.12.8-23
+- Address race for very short running sessions in SSH
+  session monitoring script.
+  Related: #2089362
+
 * Tue Aug 09 2022 Ray Strode <rstrode@redhat.com> - 1:1.12.8-22
 - Use hangup signal instead of termination signal to
   kill sesssion monitoring script to appeach tcsh.
