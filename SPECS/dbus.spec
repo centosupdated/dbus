@@ -23,7 +23,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.20
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: D-BUS message bus
 
 # The effective license of the majority of the package, including the shared
@@ -43,6 +43,12 @@ Source6: dbus.user.socket
 Source7: dbus-daemon.user.service
 Source8: dbus-systemd-sysusers.conf
 Patch0: 0001-tools-Use-Python3-for-GetAllMatchRules.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133647
+Patch1: dbus-1.12.20-CVE-2022-42010.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133641
+Patch2: dbus-1.12.20-CVE-2022-42011.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2133635
+Patch3: dbus-1.12.20-CVE-2022-42012.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -448,6 +454,11 @@ systemctl --no-reload --global preset dbus-daemon.service &>/dev/null || :
 
 
 %changelog
+* Tue Oct 18 2022 David King <amigadave@amigadave.com> - 1:1.12.20-7
+- Fix CVE-2022-42010 (#2133647)
+- Fix CVE-2022-42011 (#2133641)
+- Fix CVE-2022-42012 (#2133635)
+
 * Wed Aug 17 2022 David King <amigadave@amigadave.com> - 1:1.12.20-6
 - Override upstream sysusers.d confguration (#2118226)
 
